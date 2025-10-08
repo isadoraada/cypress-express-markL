@@ -19,4 +19,13 @@ describe('tasks', () => {
 
         cy.contains('main div p', 'Estudar').should('be.visible')
     })
+
+    it('não deve permitir tarefa duplicada', () => {
+        cy.visit('http://localhost:3000')
+
+        cy.get('input[placeholder="Add a new Task"]').type('Estudar')
+        cy.contains('button', 'Create').click()
+
+        cy.get('.swal2-html-container').should('be.visible').should('have.text', 'Task already exists!')
+    })
 })
