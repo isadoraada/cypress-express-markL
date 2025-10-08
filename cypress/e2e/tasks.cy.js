@@ -16,5 +16,7 @@ describe('tasks', () => {
 
         cy.get('input[placeholder="Add a new Task"]').type('Estudar')
         cy.contains('button', 'Create').click()
+
+        cy.contains('main div p', 'Estudar').should('be.visible')
     })
 })
