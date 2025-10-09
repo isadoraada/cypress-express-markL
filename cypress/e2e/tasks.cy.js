@@ -2,40 +2,29 @@
 
 describe('tasks', () => {
     it('deve cadastrar uma nova tarefa', ()=> {
-        cy.request({
-            url: 'http://localhost:3333/helper/tasks',
-            method: 'DELETE',
-            body: {
-                name: 'Estudar'
-            }
-        }).then((response => {
-            expect(response.status).to.eq(204)
-        }))
+        const taskName = 'Estudar'
 
-        cy.visit('http://localhost:3000')
+        cy.deleteTaskByName(taskName)
 
-        cy.get('input[placeholder="Add a new Task"]').type('Estudar')
-        cy.contains('button', 'Create').click()
+        cy.createTask(taskName) 
 
-        cy.contains('main div p', 'Estudar').should('be.visible')
+        cy.contains('main div p', taskName).should('be.visible')
     })
 
     it('não deve permitir tarefa duplicada', () => {
-        cy.request({
-            url: 'http://localhost:3333/tasks',
-            method: 'POST',
-            body: {
-                name: 'Estudar Javascript',
-                is_done: false
-            }
-        }).then(response => {
-                expect(response.status).to.eq(201)
-            })
-        cy.visit('http://localhost:3000')
+        const task = {
+            name: 'Estudar Javascript',
+            is_done: false
+        }
 
-        cy.get('input[placeholder="Add a new Task"]').type('Estudar')
-        cy.contains('button', 'Create').click()
+        cy.deleteTaskByName(task.name)
 
-        cy.get('.swal2-html-container').should('be.visible').should('have.text', 'Task already exists!')
+        cy.createTaskViaAPI(task)
+
+        cy.createTask(task.name)
+
+        cy.get('.swal2-html-container')
+            .should('be.visible')
+            .should('have.text', 'Task already exists!')
         })
-    })
+})
