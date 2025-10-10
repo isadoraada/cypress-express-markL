@@ -1,0 +1,20 @@
+{
+    "dup": {
+        "name": "Estudar Javascript",
+        "is_done": false
+    },
+
+    "create": {
+        "name": "Estudar"
+    },
+
+    "update": {
+        "name": "Pagar contas de consumo",
+        "is_done": false 
+    },
+
+    "delete": {
+        "name": "Estudar node.js",
+        "is_done": false
+    }
+}

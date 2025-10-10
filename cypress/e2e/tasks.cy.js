@@ -1,10 +1,16 @@
 /// <reference types="cypress" />
 
 describe('tasks', () => {
+    let testData;
+    before(() => {
+        cy.fixture('tasks').then(t => {
+            testData = t;
+        })
+    })
 
     context('cadastro', () => {
         it('deve cadastrar uma nova tarefa', ()=> {
-            const taskName = 'Estudar'
+            const taskName = testData.create.name
     
             cy.deleteTaskByName(taskName)
     
@@ -14,10 +20,7 @@ describe('tasks', () => {
         })
     
         it('não deve permitir tarefa duplicada', () => {
-            const task = {
-                name: 'Estudar Javascript',
-                is_done: false
-            }
+            const task = testData.dup
     
             cy.deleteTaskByName(task.name)
     
@@ -42,11 +45,7 @@ describe('tasks', () => {
 
     context('atualização', () => {
         it('deve concluir uma tarefa', () => {
-            const task = 
-            {
-                name: 'Pagar contas de consumo',
-                is_done: false 
-            }
+            const task = testData.update
 
             cy.deleteTaskByName(task.name)
             cy.createTaskViaAPI(task)
@@ -64,11 +63,8 @@ describe('tasks', () => {
 
     context('exclusão', () => {
         it('deve excluir uma tarefa', () => {
-            const task = {
-                name: 'Estudar node.js',
-                is_done: false
-            }
-
+            const task = testData.delete
+            
             cy.deleteTaskByName(task.name)
             cy.createTaskViaAPI(task)
 
