@@ -64,7 +64,7 @@ describe('tasks', () => {
     context('exclusão', () => {
         it('deve excluir uma tarefa', () => {
             const task = testData.delete
-            
+
             cy.deleteTaskByName(task.name)
             cy.createTaskViaAPI(task)
 
