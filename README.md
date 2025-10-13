@@ -4,7 +4,7 @@
 
 ## 📚 Sobre o Projeto
 
-Este projeto contém testes automatizados de ponta a ponta (E2E) para o sistema Mark L - um gerenciador de tarefas. Os testes foram desenvolvidos usando Cypress com integração do Allure Report para geração de relatórios detalhados.
+Os testes desse projeto foram desenvolvidos durante o curso "Cypress eXpress". Este repositório contém testes automatizados de ponta a ponta (E2E) para o sistema Mark L - um gerenciador de tarefas. Os testes foram desenvolvidos usando Cypress com integração do Allure Report para geração de relatórios detalhados.
 
 ## 🛠️ Tecnologias Utilizadas
 
